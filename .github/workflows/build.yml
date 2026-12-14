@@ -1,1 +1,21 @@
+name: Build PSP
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar com pspdev
+        run: docker run --rm -v "$PWD":/src -w /src pspdev/pspdev:latest make
+
+      - name: Enviar EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: RobloxPSP
+          path: EBOOT.PBP
 
